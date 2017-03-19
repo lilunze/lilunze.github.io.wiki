@@ -24,6 +24,15 @@ console.log(reg==re2);//在ECMAScript3的版本中返回的是ture，但是在EC
 reg.foo='baz';
 console.log(re2.foo);//在ECMAScript3版本中返回‘baz’，但是在ECMAScript5中返回的死bar；
 ```
+#### javascript正则表达式的参数
+在javascript正则表达式的构造函数RegExp()中接受两个参数,第一个参数为匹配的正则表达式(可以以字符串的形式传入，但是相应字符需要用‘\’转义)，第二个参数则为正则表达式的修饰符（'i','g','m'）
+
+|正则表达式修饰符|修饰符含义|
+|:-------:|:-------:|
+|   i   |执行不区分大小写的匹配|
+|   g   |执行全局匹配，匹配字符串中所有符合表达式规则的子串|
+|   m   |多行匹配，^匹配一行的开头和字符串的开头，$匹配一行的结束和字符串的结束|
+
 #### javascript string对象使用正则匹配的方法
 - **search()方法**
 括号参数为一个正则表达式(如果参数不是正则表达式，则会自动通过RegExp构造函数转换成正则表达式)，返回匹配第一个匹配子串的起始位置(字符串首尾从0开始)，如果未匹配到相应字符则返回-1，search方法忽略正则表达式中的g参数，所以不支持全局检索。
@@ -63,6 +72,61 @@ input: "this is my blog website http://lilunze.github.io/index.html"]//全文的
 var str='123,456,789,4343434';
 console.log(str.split(','));//返回的结果为["123", "456", "789", "4343434"]；
 ```
+#### javascript正则表达式的属性
+在每个正则表达式的构造函数实例化对象中都包含有四个属性('global','ignoreCase','multiline','lastIndex')
+
+|正则表达式的属性|属性的含义|
+|:------:|:-----:|
+|global|返回一个布尔值，表示该正则表达式是否含有g参数|
+|ignoreCase|返回一个布尔值，表示该正则表达式是否含有i参数|
+|multiline|返回一个布尔值，表示该正则表达式是否含有m参数|
+|lastIndex|一个可读写的整数，如果匹配模式带有g参数，该属性存储整个字符串中下次检索的开始位置|
+
+#### javascript正则表达式的方法
+- **exec()方法**
+exec()方法与match()方法在未执行全局检索的方法类似，同一个正则表达式可以重复执行exec()方法，如果是全局检索，那么每次在执行exec()方法的时候在RegExp的lastIndex属性中会存储紧挨着匹配字符串的索引，下次在执行exec()方法的时候回从索引位置开始检索
+```
+var url=/(\w+):\/\/([\w.]+)\/(\S*)/g;
+var str='this is my blog website http://lilunze.github.io/index.html ,and http://lilunze.github.io/index.html is a good website';
+var result=url.exec(str);
+console.log(result);
+console.log(url.lastIndex);
+var result2=url.exec(str);
+console.log(result2);
+
+运行结果为
+
+[
+    "http://lilunze.github.io/index.html",
+    "http", 
+    "lilunze.github.io", 
+    "index.html", 
+    index: 24, 
+    input: "this is my blog website http://lilunze.github.io/i…://lilunze.github.io/index.html is a good website"
+]
+
+59
+
+[
+    "http://lilunze.github.io/index.html", 
+    "http", "lilunze.github.io", 
+    "index.html", 
+    index: 65, 
+    input: "this is my blog website http://lilunze.github.io/i…://lilunze.github.io/index.html is a good website"
+]
+
+100
+```
+- **test()方法**
+test()方法的运行原理与exec()方法一致，接受一个字符串参数，匹配该字符串中是否有符合正则表达式规则的子串，返回一个布尔值，与exec()的null结果对应的就是false;
+```
+var url=/(\w+):\/\/([\w.]+)\/(\S*)/g;
+var str='this is my blog website http://lilunze.github.io/index.html ,and http://lilunze.github.io/index.html is a good website';
+var result=url.test(str);
+console.log(result);//返回结果是true；
+```
+
+
 
 
 
