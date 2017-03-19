@@ -24,6 +24,7 @@ console.log(reg==re2);//在ECMAScript3的版本中返回的是ture，但是在EC
 reg.foo='baz';
 console.log(re2.foo);//在ECMAScript3版本中返回‘baz’，但是在ECMAScript5中返回的死bar；
 ```
+
 #### javascript正则表达式的参数
 在javascript正则表达式的构造函数RegExp()中接受两个参数,第一个参数为匹配的正则表达式(可以以字符串的形式传入，但是相应字符需要用‘\’转义)，第二个参数则为正则表达式的修饰符（'i','g','m'）
 
@@ -81,6 +82,7 @@ console.log(str.split(','));//返回的结果为["123", "456", "789", "4343434"]
 |ignoreCase|返回一个布尔值，表示该正则表达式是否含有i参数|
 |multiline|返回一个布尔值，表示该正则表达式是否含有m参数|
 |lastIndex|一个可读写的整数，如果匹配模式带有g参数，该属性存储整个字符串中下次检索的开始位置|
+|source|返回正则表达式的源文本|
 
 #### javascript正则表达式的方法
 - **exec()方法**
@@ -126,6 +128,13 @@ var result=url.test(str);
 console.log(result);//返回结果是true；
 ```
 
+#### javascript正则表达式的常用语法
+- 常用字符量
+
+|常用字符量|含义|
+|:--------:|:--------:|
+|[...]|匹配方括号内的所有字符|
+|[^...]|匹配不在方括号内的任意字符|
 
 
 
