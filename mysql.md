@@ -169,3 +169,22 @@ drop table students(数据表名)
 ```
 drop database test(数据库名)
 ```
+
+#### like 语句
+```
+select * from students where name like '%l'
+```
+
+#### 排序
+```
+select * from students ORDER BY tel desc;
+
+// desc降序排列
+// asc 升序排列
+```
+
+#### 分组
+```
+select sex,COUNT(*) from students GROUP BY sex
+```
+
