@@ -142,7 +142,7 @@ delete from students(数据表名) where id=1(条件)
 
 #### 数据表新增字段
 ```
-alter table students(数据表名) add sex(新增的字段名) char(4)(新增的字段类型) alter age(新增的字段的位置)
+alter table students(数据表名) add sex(新增的字段名) char(4)(新增的字段类型) after age(新增的字段的位置)
 ```
 
 #### 数据表修改字段
@@ -188,3 +188,97 @@ select * from students ORDER BY tel desc;
 select sex,COUNT(*) from students GROUP BY sex
 ```
 
+#### 多表关联查询
+```
+select a.id,a.name,a.age,b.score from students a inner join score b on a.name=b.name
+以上语句等价于
+select a.id,a.name,a.age,b.score from students a,score b where a.name=b.name
+以上语句是后去两表的交集
+
+select a.id,a.name,a.age,b.score from students a left join score b on a.name=b.name
+获取两表交集的同时也获取左表的所有
+
+
+select a.id,a.name,a.age,b.score from students a right join score b on a.name=b.name
+获取两表交集的同时也获取右表的所有
+```
+
+#### 空值处理
+```
+select name from students where favorite is null;
+等价于
+select name from students where favorite<=>null;
+
+select name from studnets where favorite is not null;
+```
+
+#### 正则匹配
+```
+select * from students where name regexp '^l';
+```
+
+#### 事务
+#### 索引
+```
+显示索引信息
+show index from students\G
+
+创建一个普通索引
+create index key_words on students (tel);
+
+修改表结构添加索引
+alter table students add index key_words (tel);
+
+删除索引
+drop index key_words on students;
+
+添加主键
+alter table shop add primary key;
+
+删除主键
+alter table shop drop primary key;
+
+添加全文索引
+alter table shop add fulltext key_words (name);
+```
+
+#### 临时表
+
+#### 复制表
+```
+insert into score_clone (id,name,score) select id,name,score from score;
+```
+
+#### 元数据
+```
+可在命令行在中使用的
+select version() //获取服务器版本信息
+select database() //获取当前使用的数据库名
+select user() //获取当前的用户名
+show status  //获取服务器的状态
+show variables //服务器配置变量
+```
+
+#### 序列使用（auto_increment）
+
+#### 重复数据的处理
+```
+添加主键来保证数据的唯一性
+
+insert ignore into students values (1,'llz','m',18);
+添加ignore，如果数据表中主键已存在该值则直接跳过不插入切不报错。
+
+select first_name,count(*) as count from person group by first_name having count>1;
+
+```
+
+#### sql注入
+
+#### 导出数据
+```
+select * from students into outfile '/users/dada/desktop/students.txt';
+```
+
+#### 导入数据
+
+#### mysql函数
