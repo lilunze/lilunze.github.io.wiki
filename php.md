@@ -67,10 +67,10 @@ define(key,value,boolean),常量是全局变量，可以在脚本的任何地方
 |$_REQUEST|用于收集 HTML 表单提交的数据|
 |$_POST|用于收集 HTML 表单POST提交的数据|
 |$_GET|用于收集 HTML 表单GET提交的数据|
-|$_FILES||
+|$_FILES|上传文件的数组|
 |$_ENV||
-|$_COOKIE||
-|$_SESSION||
+|$_COOKIE|用户存储的cookie|
+|$_SESSION|用户的session值|
 
 #### 表单
 - htmlspecialchars()
@@ -97,9 +97,11 @@ define(key,value,boolean),常量是全局变量，可以在脚本的任何地方
 |w|打开文件为只写|
 |a||
 
-- fread()
+- fopen()
+打开文件，如果该文件不存在，则会自动创建该文件
+- fread($file,filesize('test.txt'))
 读取文件
-- fclose()
+- fclose($file)
 关闭打开的文件
 - fgets()
 读取文件单行
@@ -107,8 +109,39 @@ define(key,value,boolean),常量是全局变量，可以在脚本的任何地方
 判断文件是否到达尾部
 - fgetc()
 读取文件单个字符
+- fwrite($file,$txt)
+写入文件
+- move_uploaded_file($_FILES['file']['tmp_name'],'upload/'.$_FILES['file']['name'])
+上传文件
 
+#### 存储
+- setcookie(name, value, expire, path, domain);
+设置cookie值,如果需要删除cookie只需要设置cookie为一个过去的时间即可
+- $_COOKIE['name']
+获取cookie值
+- session_start()
+启用session
+- $_SESSION['key']=
+设置session
+- unset($_SESSION['key'])
+删除session
+- session_destroy()
+销毁所有session
 
+#### 错误处理
+- die()
+
+#### 数据库操作
+- mysql_connect(servername,admin,password)、
+连接数据库
+- mysql_query()
+执行sql语句
+- mysql_select_db()
+选择数据库
+- mysql_close()
+关闭数据库
+- mysql_fetch_array()
+将结果以数组的形式返回
 
 
 
