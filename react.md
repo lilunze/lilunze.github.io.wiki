@@ -1,5 +1,12 @@
 # React Js
-
+##### 使用create-react-app快速搭建react环境
+```
+npm install create-react-app -g
+cd test_dir
+create-react-app demo_react
+cd demo_react
+npm start
+```
 ##### 1.环境
 依次引入一下文件
 ```
