@@ -215,8 +215,16 @@ npm start
 - constructor
 > 组件整个生命周期第一个被调用的构造函数
 ```
-在es6中，类的成员函数在执行时的this并不是和类实例自动绑定的，而在构造函数中this就是当前组件实例，所以为方便后期调用，往往在构造函数中对特定函数绑定this:
+在es6中，类的成员函数在执行时的this并不是和类实例自动绑定的，
+而在构造函数中this就是当前组件实例，所以为方便后期调用，
+往往在构造函数中对特定函数绑定this:
 this.onClick=this.onClick.bind(this)
+```
+- `getInitialState` & `getInitialProps`
+```
+两者只在使用React.createClass创建组件时可用
+在es6中:
+Sample.defaultProps={return {sampleProp:0}}
 ```
 ```
 <div id="box"></div>
