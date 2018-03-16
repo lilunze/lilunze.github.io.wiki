@@ -7,6 +7,9 @@ create-react-app demo_react
 cd demo_react
 npm start
 ```
+
+> react的组件中的state必须是一个javascript对象
+
 ##### 1.环境
 依次引入一下文件
 ```
