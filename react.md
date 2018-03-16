@@ -212,6 +212,12 @@ npm start
 ```
 
 ##### **11.组件的生命周期**
+- constructor
+> 组件整个生命周期第一个被调用的构造函数
+```
+在es6中，类的成员函数在执行时的this并不是和类实例自动绑定的，而在构造函数中this就是当前组件实例，所以为方便后期调用，往往在构造函数中对特定函数绑定this:
+this.onClick=this.onClick.bind(this)
+```
 ```
 <div id="box"></div>
 <script type="text/babel">
