@@ -226,6 +226,14 @@ this.onClick=this.onClick.bind(this)
 在es6中:
 Sample.defaultProps={return {sampleProp:0}}
 ```
+- `componentWillMount` & `componentDidMount`
+```
+componentWillMount在render函数被调用前执行
+componentDidMount在render函数执行完，组件装载在DOM树上后执行，如果同时引入多个该组件，那么
+该函数会在所有组件的render执行完成挂载后才会依次执行。
+
+以上两个函数只在初次渲染时执行一次。
+```
 ```
 <div id="box"></div>
 <script type="text/babel">
